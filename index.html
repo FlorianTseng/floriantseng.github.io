@@ -19,11 +19,11 @@
   <link rel="stylesheet" href="assets/css/font_sans_serif.css?v=5">
   <link rel="stylesheet" href="assets/css/theme-luka.css?v=8">
   <style>
-    /* Publications only: responsive, aspect-ratio-aware masonry cards. */
+    /* Publications only: responsive, balanced, tightly packed cards. */
     body.theme-luka #publications ol.bibliography {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 10px;
       align-items: start;
     }
     body.theme-luka #publications ol.bibliography > li {
@@ -79,16 +79,37 @@
         grid-template-columns: minmax(0, 1fr);
       }
     }
-    body.theme-luka #publications ol.bibliography.pub-masonry {
-      grid-template-columns: repeat(var(--pub-columns, 6), minmax(0, 1fr));
-      grid-auto-rows: 4px;
-      grid-auto-flow: row dense;
-      row-gap: 0;
-      column-gap: 14px;
+    body.theme-luka #publications ol.bibliography.pub-single {
+      grid-template-columns: minmax(0, 1fr);
     }
-    body.theme-luka #publications ol.bibliography.pub-masonry > li {
-      grid-column: span var(--pub-span, 3);
-      grid-row: span var(--pub-rows, 1);
+    body.theme-luka #publications ol.bibliography.pub-packed {
+      display: block;
+      position: relative;
+    }
+    body.theme-luka #publications ol.bibliography.pub-packed > li {
+      position: absolute;
+      left: var(--pub-x, 0px);
+      top: var(--pub-y, 0px);
+      width: var(--pub-width, 100%);
+      height: var(--pub-height, auto);
+    }
+    body.theme-luka #publications .pub-packed .pub-row {
+      height: 100%;
+    }
+    body.theme-luka #publications .pub-packed .pub-image {
+      flex: none;
+    }
+    body.theme-luka #publications .pub-packed .pub-content {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    body.theme-luka #publications .pub-packed.pub-measuring > li {
+      height: auto;
+    }
+    body.theme-luka #publications .pub-packed.pub-measuring .pub-row {
+      height: auto;
     }
   </style>
 </head>
@@ -261,26 +282,109 @@
         <script>
           (function () {
             const grid = document.querySelector('#publications ol.bibliography');
-            if (!grid || !('ResizeObserver' in window)) return;
-            const cards = Array.from(grid.children);
-            let pending = false;
+            if (!grid) return;
+            const gap = 10;
+            let pending = false, observedWidth = -1;
+            function planBands(heights, widths, count, gap, opened) {
+              const dp = Array(count + 1).fill(null);
+              dp[count] = { cost: 0, bands: [] };
+              for (let start = count - 1; start >= 0; start--) {
+                for (let size = 1; size <= Math.min(7, count - start); size++) {
+                  const tail = dp[start + size];
+                  if (!tail) continue;
+                  const accept = (band, score) => {
+                    const cost = score + tail.cost + (tail.bands.length ? gap : 0);
+                    if (!dp[start] || cost < dp[start].cost) dp[start] = { cost, bands: [band, ...tail.bands] };
+                  };
+                  if (size === 1) {
+                    const h = heights.full[start];
+                    // Keep ordinary cards in multi-card bands; an expanded abstract may use full width.
+                    if (count === 1 || opened[start]) accept({ height: h, columns: [{ width: widths.full, items: [{ index: start, height: h }] }] }, h + (count === 1 ? 0 : 80));
+                    continue;
+                  }
+                  for (let k = 0; k < widths.pairs.length; k++) {
+                    const pair = widths.pairs[k];
+                    for (let mask = 1; mask < (1 << (size - 1)); mask++) {
+                      const cols = [[], []], totals = [0, 0];
+                      let lastTop = -1, lastSide = 0, ordered = true;
+                      for (let j = 0; j < size; j++) {
+                        const side = j === 0 ? 0 : ((mask >> (j - 1)) & 1);
+                        const top = totals[side] + (cols[side].length ? gap : 0);
+                        if (top < lastTop - 0.01 || (Math.abs(top - lastTop) < 0.01 && side < lastSide)) { ordered = false; break; }
+                        const h = heights.pairs[k][side][start + j];
+                        cols[side].push({ index: start + j, height: h });
+                        totals[side] = top + h;
+                        lastTop = top;
+                        lastSide = side;
+                      }
+                      if (!ordered || !cols[1].length) continue;
+                      const height = Math.max(...totals);
+                      const extras = totals.map((h, side) => (height - h) / cols[side].length);
+                      // Prefer genuinely compact bands and minimize per-card expansion.
+                      const maxExtra = Math.max(...extras);
+                      const score = height + 3.0 * maxExtra + 0.35 * Math.abs(totals[0] - totals[1]) + 0.025 * Math.abs(pair[0] - pair[1]);
+                      const columns = cols.map((items, side) => ({ width: pair[side], items: items.map(item => ({ index: item.index, height: item.height + extras[side] })) }));
+                      accept({ height, columns }, score);
+                    }
+                  }
+                }
+              }
+              return dp[0]?.bands || null;
+            }
             function layout() {
               pending = false;
               const width = grid.clientWidth;
               if (!width) return;
-              const columns = width >= 620 ? 6 : width >= 480 ? 2 : 1;
-              grid.style.setProperty('--pub-columns', columns);
-              cards.forEach(function (card) {
-                const img = card.querySelector('.pub-image');
-                const ratio = img && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1.5;
-                const span = columns === 6 ? (ratio < 1.15 ? 2 : ratio >= 1.85 ? 4 : 3) : columns === 2 ? (ratio >= 2.15 ? 2 : 1) : 1;
-                card.style.setProperty('--pub-span', span);
+              observedWidth = width;
+              const cards = Array.from(grid.children).filter(card => card.matches('li'));
+              const single = () => {
+                grid.classList.remove('pub-packed', 'pub-measuring');
+                grid.classList.add('pub-single');
+                grid.style.removeProperty('height');
+              };
+              if (width < 480 || cards.length < 2) { single(); return; }
+              grid.classList.remove('pub-single');
+              grid.classList.add('pub-packed', 'pub-measuring');
+              const available = width - gap;
+              const pairs = [];
+              // Search fractional column widths, keeping titles and figures legible.
+              const min = Math.max(215, Math.round(available * 0.34));
+              for (let left = min; left <= available - min; left += Math.max(4, Math.round(available * 0.02))) {
+                pairs.push([left, available - left]);
+              }
+              pairs.push([Math.floor(available / 2), Math.ceil(available / 2)]);
+              // Measure real DOM heights with the original image proportions and text wrapping.
+              const cache = new Map();
+              function measure(w) {
+                if (!cache.has(w)) {
+                  cards.forEach(card => card.style.setProperty('--pub-width', w + 'px'));
+                  cache.set(w, cards.map(card => Math.ceil(card.getBoundingClientRect().height) + 1));
+                }
+                return cache.get(w);
+              }
+              const heights = { full: measure(width), pairs: pairs.map(pair => pair.map(measure)) };
+              const opened = cards.map(card => !!card.querySelector('details[open]'));
+              const bands = planBands(heights, { full: width, pairs }, cards.length, gap, opened);
+              if (!bands) { single(); return; }
+              let y = 0;
+              bands.forEach(band => {
+                let x = 0;
+                band.columns.forEach(column => {
+                  let top = y;
+                  column.items.forEach(item => {
+                    const card = cards[item.index];
+                    card.style.setProperty('--pub-x', x + 'px');
+                    card.style.setProperty('--pub-y', top + 'px');
+                    card.style.setProperty('--pub-width', column.width + 'px');
+                    card.style.setProperty('--pub-height', item.height + 'px');
+                    top += item.height + gap;
+                  });
+                  x += column.width + gap;
+                });
+                y += band.height + gap;
               });
-              grid.classList.add('pub-masonry');
-              cards.forEach(function (card) {
-                const rows = Math.ceil((card.getBoundingClientRect().height + 14) / 4);
-                card.style.setProperty('--pub-rows', Math.max(1, rows));
-              });
+              grid.style.height = Math.max(0, y - gap) + 'px';
+              grid.classList.remove('pub-measuring');
             }
             function schedule() {
               if (!pending) {
@@ -288,19 +392,19 @@
                 requestAnimationFrame(layout);
               }
             }
-            const observer = new ResizeObserver(schedule);
-            observer.observe(grid);
-            cards.forEach(function (card) {
-              observer.observe(card);
-              const img = card.querySelector('.pub-image');
-              if (img && !img.complete) {
-                img.addEventListener('load', schedule, { once: true });
-                img.addEventListener('error', schedule, { once: true });
-              }
-              const details = card.querySelector('details');
-              if (details) details.addEventListener('toggle', schedule);
-            });
-            if (document.fonts) document.fonts.ready.then(schedule);
+            if ('ResizeObserver' in window) {
+              new ResizeObserver(() => {
+                if (grid.clientWidth !== observedWidth) schedule();
+              }).observe(grid);
+            }
+            window.addEventListener('resize', schedule);
+            grid.addEventListener('load', schedule, true);
+            grid.addEventListener('error', schedule, true);
+            grid.addEventListener('toggle', schedule, true);
+            if (document.fonts) {
+              document.fonts.ready.then(schedule);
+              document.fonts.addEventListener?.('loadingdone', schedule);
+            }
             schedule();
           })();
         </script>
