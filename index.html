@@ -18,6 +18,79 @@
   <script src="https://kit.fontawesome.com/a860a211d3.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="assets/css/font_sans_serif.css?v=5">
   <link rel="stylesheet" href="assets/css/theme-luka.css?v=8">
+  <style>
+    /* Publications only: responsive, aspect-ratio-aware masonry cards. */
+    body.theme-luka #publications ol.bibliography {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+    body.theme-luka #publications ol.bibliography > li {
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 13px;
+      align-self: start;
+    }
+    body.theme-luka #publications .pub-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      min-width: 0;
+    }
+    body.theme-luka #publications .pub-image {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      margin: 0;
+      border: 0;
+      border-bottom: 1px solid var(--luka-border);
+      border-radius: 0;
+      object-fit: contain;
+      align-self: stretch;
+    }
+    body.theme-luka #publications .pub-content {
+      min-width: 0;
+      padding: 13px 14px 15px;
+      overflow-wrap: anywhere;
+    }
+    body.theme-luka #publications .pub-meta { flex-wrap: wrap; gap: 5px; }
+    body.theme-luka #publications .pub-content .title {
+      margin: 0 0 7px;
+      font-size: 15px;
+      line-height: 1.38;
+    }
+    body.theme-luka #publications .pub-content .author {
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    body.theme-luka #publications .pub-content .periodical {
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    body.theme-luka #publications .pub-content .links { gap: 6px 12px; }
+    body.theme-luka #publications .pub-content .links a { font-size: 12px; }
+    body.theme-luka #publications .pub-content details { font-size: 12px; }
+    @media (max-width: 520px) {
+      body.theme-luka #publications ol.bibliography {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    body.theme-luka #publications ol.bibliography.pub-masonry {
+      grid-template-columns: repeat(var(--pub-columns, 6), minmax(0, 1fr));
+      grid-auto-rows: 4px;
+      grid-auto-flow: row dense;
+      row-gap: 0;
+      column-gap: 14px;
+    }
+    body.theme-luka #publications ol.bibliography.pub-masonry > li {
+      grid-column: span var(--pub-span, 3);
+      grid-row: span var(--pub-rows, 1);
+    }
+  </style>
 </head>
 <body class="theme-luka">
   <nav class="top-nav" aria-label="Main navigation"><div class="nav-container">
@@ -185,6 +258,52 @@
           <li><article class="pub-row"><img class="pub-image" src="assets/img/publications/te-power-factor.jpg" alt="Thermoelectric material structures and calculations"><div class="pub-content"><div class="pub-meta"><span class="pub-year">2025</span><span class="pub-venue">Applied Materials Today</span></div><h3 class="title"><a href="https://www.sciencedirect.com/science/article/pii/S2352940725000460" target="_blank" rel="noopener">A machine learning-based framework for predicting the power factor of thermoelectric materials</a></h3><div class="author"><strong>Yuxuan Zeng</strong>, Wei Cao*, Tan Peng, Yue Hou, Ling Miao, Ziyu Wang*, Jing Shi</div><div class="periodical">Applied Materials Today · SCI Q2</div><div class="links"><a href="https://www.sciencedirect.com/science/article/pii/S2352940725000460" target="_blank" rel="noopener">Paper</a><a href="https://github.com/FlorianTseng/TE-PF-Prediction" target="_blank" rel="noopener">Code &amp; Data</a></div><details><summary>Abstract</summary><p>Thermoelectric materials represent an innovative energy solution, capable of converting waste heat into usable electrical power. Recent advances have leveraged machine learning to identify new thermoelectric materials, yet challenges remain in balancing applicability, feature complexity, and interpretability. In this study, we introduce an interpretable framework based on ensemble learning and Magpie chemical element features to predict the power factor (PF) of various materials. Our approach yields approximate analytical expressions for PF using simple elemental features, providing both accuracy and transparency. We validate our predictions with density functional theory, successfully identifying two high-PF selenides as promising candidates for thermoelectric applications.</p></details></div></article></li>
           <li><article class="pub-row"><img class="pub-image" src="assets/img/publications/wavetenet.png" alt="AI-guided multi-objective thermoelectric optimization workflow"><div class="pub-content"><div class="pub-meta"><span class="pub-year">2025</span><span class="pub-venue">Preprint</span></div><h3 class="title"><a href="https://arxiv.org/abs/2504.08258" target="_blank" rel="noopener">Accelerating Multi-Objective Collaborative Optimization of Doped Thermoelectric Materials via Artificial Intelligence</a></h3><div class="author"><strong>Yuxuan Zeng</strong>, Wenhao Xie, Wei Cao*, Tan Peng, Yue Hou, Ziyu Wang*, Jing Shi</div><div class="periodical">arXiv preprint</div><div class="links"><a href="https://arxiv.org/abs/2504.08258" target="_blank" rel="noopener">Preprint</a><a href="https://github.com/FlorianTseng/WaveTENet" target="_blank" rel="noopener">Code &amp; Data</a></div><details><summary>Abstract</summary><p>The thermoelectric performance of materials exhibits complex nonlinear dependencies on both elemental types and their proportions, rendering traditional trial-and-error approaches inefficient and time-consuming for material discovery. In this work, we present a deep learning model capable of accurately predicting thermoelectric properties of doped materials directly from their chemical formulas, achieving state-of-the-art performance. To enhance interpretability, we further incorporate sensitivity analysis techniques to elucidate how physical descriptors affect the thermoelectric figure of merit (<em>zT</em>). Moreover, we establish a coupled framework that integrates a surrogate model with a multi-objective genetic algorithm to efficiently explore the vast compositional space for high-performance candidates. Experimental validation confirms the discovery of a novel thermoelectric material with superior <em>zT</em> values in the medium-temperature regime.</p></details></div></article></li>
         </ol></div>
+        <script>
+          (function () {
+            const grid = document.querySelector('#publications ol.bibliography');
+            if (!grid || !('ResizeObserver' in window)) return;
+            const cards = Array.from(grid.children);
+            let pending = false;
+            function layout() {
+              pending = false;
+              const width = grid.clientWidth;
+              if (!width) return;
+              const columns = width >= 620 ? 6 : width >= 480 ? 2 : 1;
+              grid.style.setProperty('--pub-columns', columns);
+              cards.forEach(function (card) {
+                const img = card.querySelector('.pub-image');
+                const ratio = img && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1.5;
+                const span = columns === 6 ? (ratio < 1.15 ? 2 : ratio >= 1.85 ? 4 : 3) : columns === 2 ? (ratio >= 2.15 ? 2 : 1) : 1;
+                card.style.setProperty('--pub-span', span);
+              });
+              grid.classList.add('pub-masonry');
+              cards.forEach(function (card) {
+                const rows = Math.ceil((card.getBoundingClientRect().height + 14) / 4);
+                card.style.setProperty('--pub-rows', Math.max(1, rows));
+              });
+            }
+            function schedule() {
+              if (!pending) {
+                pending = true;
+                requestAnimationFrame(layout);
+              }
+            }
+            const observer = new ResizeObserver(schedule);
+            observer.observe(grid);
+            cards.forEach(function (card) {
+              observer.observe(card);
+              const img = card.querySelector('.pub-image');
+              if (img && !img.complete) {
+                img.addEventListener('load', schedule, { once: true });
+                img.addEventListener('error', schedule, { once: true });
+              }
+              const details = card.querySelector('details');
+              if (details) details.addEventListener('toggle', schedule);
+            });
+            if (document.fonts) document.fonts.ready.then(schedule);
+            schedule();
+          })();
+        </script>
       </section>
 
       <section class="section" id="patents"><h2 class="section-title">Patents</h2><div class="section-body publications"><ol class="bibliography">
