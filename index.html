@@ -14,11 +14,14 @@
   <link rel="icon" href="assets/img/favicon.ico">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&amp;display=swap">
   <style>
     :root { --bg:white; --ink:#111; --accent:#0095bb; --muted:#616161; --line:#e6e6e6; scroll-padding-top:76px }
     :root.dark { color-scheme:dark; --bg:#1c1c1d; --ink:#eee; --muted:#bbb; --line:#444 }
     * { box-sizing:border-box }
-    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 monospace }
+    body { margin:0; background:var(--bg); color:var(--ink); font:300 16px/1.5 Roboto,Arial,sans-serif }
     .wrap { max-width:930px; padding-inline:20px; margin:auto }
     a { color:var(--accent); text-decoration:none }
     a:hover { text-decoration:underline }
@@ -43,6 +46,7 @@
     .intro { display:grid; grid-template-columns:1fr 30%; gap:24px }
     aside { grid-area:1/2; font-size:15px; overflow-wrap:anywhere }
     aside img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:4px; box-shadow:0 2px 9px #0003; margin-bottom:12px }
+    aside > a[href^="mailto:"] { font:15px/1.5 monospace }
     aside > a,h3 a { color:inherit }
     .social-icons,.links,.section-heading-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center }
     .social-icons a,#top { width:38px; height:38px; display:grid; place-items:center; border-radius:50%; color:var(--ink); border:1px solid var(--line); font-size:19px }
@@ -50,7 +54,7 @@
     .experience-item,.award-item,.service-list>div,#publications li { display:grid; grid-template-columns:14% 1fr; gap:3.4%; margin-bottom:20px }
     .institution-logo { width:64px; height:64px; object-fit:contain; margin:auto; background:white; border-radius:50% }
     .experience-content { position:relative }
-    .exp-title { padding-right:164px }
+    .exp-title { padding-right:148px }
     .exp-period { position:absolute; top:0; right:0 }
     .exp-period,.section-note,.section-more,small { color:var(--muted); font-size:14px }
     .section-heading-row { justify-content:space-between }
@@ -58,7 +62,7 @@
     .section-note { margin:6px 0 24px }
     ol { padding:0; list-style:none }
     #publications li { margin-bottom:24px }
-    .badge { margin-top:4px; text-align:center; align-self:start; color:white; background:var(--accent); font:bold 11px/18px monospace; border-radius:4px }
+    .badge { margin-top:4px; text-align:center; align-self:start; color:white; background:var(--accent); font:bold 12px/18px Roboto,Arial,sans-serif; border-radius:4px }
     .physics { background:#236699 }
     .medicine { background:#bb3827 }
     .materials { background:#21766b }
@@ -73,9 +77,6 @@
     footer { position:fixed; bottom:0; width:100%; padding:8px; background:#1c1c1d; color:white; font-size:12px; text-align:center }
     #top { position:fixed; bottom:43px; right:16px; background:var(--ink); color:var(--bg); padding-top:6px }
     #top[hidden] { display:none }
-    @media(min-width:761px) and (max-width:900px) {
-      .badge { font-size:10px }
-    }
     @media(max-width:760px) {
       #menu { display:block; margin-right:auto; font-size:22px }
       #sections { display:none; position:absolute; top:55px; left:0; right:0; background:var(--bg); border-bottom:1px solid var(--line); padding:8px 14px }
