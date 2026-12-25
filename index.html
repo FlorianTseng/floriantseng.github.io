@@ -15,119 +15,121 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css">
-  <script src="https://kit.fontawesome.com/a860a211d3.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="assets/css/font_sans_serif.css?v=5">
-  <link rel="stylesheet" href="assets/css/theme-luka.css?v=8">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&amp;display=swap">
   <style>
-    /* Publications only: responsive, balanced, tightly packed cards. */
-    body.theme-luka #publications ol.bibliography {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      align-items: start;
+    :root { --bg:white; --ink:#111; --accent:#b509ac; --muted:#616161; --line:#e6e6e6; scroll-padding-top:76px }
+    :root.dark { color-scheme:dark; --bg:#1c1c1d; --ink:#eee; --accent:#ff82ed; --muted:#bbb; --line:#444 }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--bg); color:var(--ink); font:300 16px/1.5 Roboto,Arial,sans-serif }
+    .wrap { max-width:930px; padding-inline:20px; margin:auto }
+    a { color:var(--accent); text-decoration:none }
+    a:hover { text-decoration:underline }
+    button { font:inherit; color:inherit; background:none; border:none; cursor:pointer; padding:6px 8px }
+    nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); z-index:2 }
+    nav .wrap,#sections { display:flex; justify-content:flex-end; align-items:center }
+    nav .wrap { height:55px }
+    nav a { color:inherit; padding:8px }
+    nav a[aria-current],nav a:hover,button:hover { color:var(--accent); text-decoration:none }
+    #theme { font-size:22px }
+    #menu { display:none }
+    #progress { height:1px; background:var(--accent); position:absolute; bottom:-1px }
+    main { padding-block:47px 92px }
+    section+section { margin-top:2rem }
+    h1,h2,h3,p { margin:0; font-weight:inherit }
+    h1 { font-size:40px; line-height:1.2; margin-bottom:8px }
+    h2 { font-size:32px; text-transform:lowercase; margin-bottom:16px; line-height:1.2 }
+    b { font-weight:700 }
+    strong,h3,time,.award-year { font-weight:400 }
+    #about { scroll-margin-top:28px }
+    #about p { margin-bottom:16px }
+    .intro { display:grid; grid-template-columns:1fr 30%; gap:24px }
+    aside { grid-area:1/2; font:15px/1.5 monospace; overflow-wrap:anywhere }
+    aside img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:4px; box-shadow:0 2px 9px #0003; margin-bottom:12px }
+    aside a,h3 a { color:inherit }
+    .social-icons,.links,.section-heading-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center }
+    .social-icons a,#top { width:38px; height:38px; display:grid; place-items:center; border-radius:50%; color:var(--ink); border:1px solid var(--line); font-size:19px }
+    .social-icons a:hover,#top:hover { color:white; background:var(--accent); text-decoration:none }
+    .experience-item,.award-item,.service-list>div,#publications li { display:grid; grid-template-columns:14% 1fr; gap:3.4%; margin-bottom:20px }
+    .institution-logo { width:64px; height:64px; object-fit:contain; margin:auto; background:white; border-radius:50% }
+    .experience-content { position:relative }
+    .exp-title { padding-right:148px }
+    .exp-period { position:absolute; top:0; right:0 }
+    .exp-period,.section-note,.section-more,small { color:var(--muted); font-size:14px }
+    .section-heading-row { justify-content:space-between }
+    .section-heading-row h2 { margin:0 }
+    .section-note { margin:6px 0 24px }
+    ol { padding:0; list-style:none }
+    #publications li { margin-bottom:24px }
+    .badge { margin-top:4px; text-align:center; align-self:start; color:white; background:#6850b8; font:bold 12px/18px Roboto,Arial,sans-serif; border-radius:4px }
+    .physics { background:#236699 }
+    .medicine { background:#bb3827 }
+    .materials { background:#21766b }
+    h3 { font-size:1rem }
+    .author strong { text-decoration:underline; text-underline-offset:3px; font-weight:inherit }
+    sup { line-height:0 }
+    .links { margin-top:6px }
+    .links>* { font-size:11px; line-height:23px; font-weight:400; padding:0 16px; border:1px solid; color:inherit; border-radius:2px }
+    .links span { border-color:#c33 }
+    .links a:hover,h3 a:hover { color:var(--accent) }
+    .award-text>* { display:block }
+    footer { position:fixed; bottom:0; width:100%; padding:8px; background:#1c1c1d; color:white; font-size:12px; text-align:center }
+    #top { position:fixed; bottom:43px; right:16px; background:var(--ink); color:var(--bg); padding-top:6px }
+    #top[hidden] { display:none }
+    dialog { width:min(90%,560px); background:var(--bg); color:inherit; border:none; border-radius:5px }
+    dialog::backdrop { background:#0006 }
+    form { display:flex }
+    input { flex:1; min-width:0; font:inherit; padding:8px }
+    #results { max-height:55vh; overflow:auto }
+    #results a { display:block; padding:8px }
+    @media(max-width:760px) {
+      #menu { display:block; margin-right:auto; font-size:22px }
+      #sections { display:none; position:absolute; top:55px; left:0; right:0; background:var(--bg); border-bottom:1px solid var(--line); padding:8px 14px }
+      #menu[aria-expanded=true]+#sections,#sections a { display:block }
+      #find span { display:none }
+      main { padding-top:28px }
+      .exp-period { position:static }
+      .exp-title { padding:0 }
+      #publications li { display:block }
+      .badge { display:block; width:125px; margin:0 0 8px }
+      .award-item,.service-list>div,.experience-item { grid-template-columns:64px 1fr; gap:12px }
+      .institution-logo { width:50px; height:50px; margin:4px auto }
+      footer { position:static }
     }
-    body.theme-luka #publications ol.bibliography > li {
-      margin: 0;
-      padding: 0;
-      min-width: 0;
-      overflow: hidden;
-      border-radius: 13px;
-      align-self: start;
-    }
-    body.theme-luka #publications .pub-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      min-width: 0;
-    }
-    body.theme-luka #publications .pub-image {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      height: auto;
-      margin: 0;
-      border: 0;
-      border-bottom: 1px solid var(--luka-border);
-      border-radius: 0;
-      object-fit: contain;
-      align-self: stretch;
-    }
-    body.theme-luka #publications .pub-content {
-      min-width: 0;
-      padding: 13px 14px 15px;
-      overflow-wrap: anywhere;
-    }
-    body.theme-luka #publications .pub-meta { flex-wrap: wrap; gap: 5px; }
-    body.theme-luka #publications .pub-content .title {
-      margin: 0 0 7px;
-      font-size: 15px;
-      line-height: 1.38;
-    }
-    body.theme-luka #publications .pub-content .author {
-      font-size: 12px;
-      line-height: 1.55;
-    }
-    body.theme-luka #publications .pub-content .periodical {
-      font-size: 12px;
-      line-height: 1.5;
-    }
-    body.theme-luka #publications .pub-content .links { gap: 6px 12px; }
-    body.theme-luka #publications .pub-content .links a { font-size: 12px; }
-    body.theme-luka #publications .pub-content details { font-size: 12px; }
-    @media (max-width: 520px) {
-      body.theme-luka #publications ol.bibliography {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-    body.theme-luka #publications ol.bibliography.pub-single {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    body.theme-luka #publications ol.bibliography.pub-packed {
-      display: block;
-      position: relative;
-    }
-    body.theme-luka #publications ol.bibliography.pub-packed > li {
-      position: absolute;
-      left: var(--pub-x, 0px);
-      top: var(--pub-y, 0px);
-      width: var(--pub-width, 100%);
-      height: var(--pub-height, auto);
-    }
-    body.theme-luka #publications .pub-packed .pub-row {
-      height: 100%;
-    }
-    body.theme-luka #publications .pub-packed .pub-image {
-      flex: none;
-    }
-    body.theme-luka #publications .pub-packed .pub-content {
-      flex: 1 0 auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    body.theme-luka #publications .pub-packed.pub-measuring > li {
-      height: auto;
-    }
-    body.theme-luka #publications .pub-packed.pub-measuring .pub-row {
-      height: auto;
+    @media(max-width:580px) {
+      .intro { display:block }
+      aside { max-width:230px; margin:20px auto; text-align:center }
+      .social-icons { justify-content:center; gap:6px }
+      h1 { font-size:36px }
+      h2 { font-size:28px }
+      .award-item,.service-list>div { display:block }
     }
   </style>
 </head>
-<body class="theme-luka">
-  <nav class="top-nav" aria-label="Main navigation"><div class="nav-container">
-    <div class="nav-left"><a href="#about">Yuxuan Zeng</a></div>
-    <div class="nav-links"><a href="#education">Education</a><a href="#publications">Publications</a><a href="#patents">Patents</a><a href="#awards">Awards</a><a href="#service">Service</a></div>
-    <div class="nav-right"><button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle light and dark theme"><i class="fa-solid fa-moon"></i></button></div>
-  </div></nav>
-
-  <div class="wrapper">
-    <header class="sidebar"><div class="profile-card">
-      <div class="image avatar"><img src="assets/img/avatar.jpg" alt="Illustrated portrait of Yuxuan Zeng"></div>
-      <h1 class="site-name">Yuxuan Zeng</h1>
-      <p class="site-role">PhD Student @ <a href="https://ai4s.work/" target="_blank">AI4MS Lab</a></p>
-      <p class="site-affiliation">USTC</p>
-      <p class="site-email"><a href="mailto:flotsg@mail.ustc.edu.cn">flotsg@mail.ustc.edu.cn</a></p>
-      <div class="social-icons" aria-label="Academic and social profiles">
+<body id="home">
+  <nav aria-label="Main navigation">
+    <div class="wrap">
+      <button id="menu" aria-label="Menu" aria-controls="sections" aria-expanded="false">☰</button>
+      <div id="sections"><a href="#about">about</a><a href="#education">education</a><a href="#publications">publications</a><a href="#patents">patents</a><a href="#awards">awards</a><a href="#service">service</a></div>
+      <button id="find" aria-label="Search homepage"><span>ctrl k</span> <i class="fa-solid fa-magnifying-glass"></i></button>
+      <button id="theme" aria-label="Dark mode">◐</button>
+    </div>
+    <div id="progress"></div>
+  </nav>
+  <main class="wrap">
+    <section id="about">
+      <h1><b>Yuxuan</b> Zeng</h1>
+      <p>PhD Student · <a href="https://ai4s.work/">AI4MS Lab</a>, <a href="https://www.ustc.edu.cn/">University of Science and Technology of China</a></p>
+      <div class="intro">
+        <aside>
+          <img src="assets/img/avatar.jpg" alt="Illustrated portrait of Yuxuan Zeng">
+          <a href="mailto:flotsg@mail.ustc.edu.cn">flotsg@mail.ustc.edu.cn</a>
+        </aside>
+        <div>
+          <p>My research focuses on band theory and methods for calculating the electronic structure of condensed matter. My current work explores how advanced deep learning techniques can accelerate or even replace conventional self-consistent field calculations in density functional theory.</p>
+          <p>I also have a strong interest in the statistical physics of neural networks.</p>
+          <p>See my <a href="#publications">publications</a> and <a href="#service">academic service</a>.</p>
+          <div class="social-icons" aria-label="Academic and social profiles">
         <a href="mailto:flotsg@mail.ustc.edu.cn" title="Email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
         <a href="https://scholar.google.com/citations?user=obJPkcYAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
         <a href="https://github.com/FlorianTseng" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
@@ -135,288 +137,94 @@
         <a href="https://www.researchgate.net/profile/Yuxuan-Zeng-11/research" target="_blank" rel="noopener" title="ResearchGate" aria-label="ResearchGate"><i class="ai ai-researchgate"></i></a>
         <a href="https://www.linkedin.com/in/yuxuan-zeng-99706a420/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
     </div>
-      <!-- token-heatmap:start -->
-      <p style="text-align:center;margin:16px 0 8px;font-size:12.5px;font-weight:600;letter-spacing:.02em">Token Usage (100 days)</p>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 149" style="width:100%;max-width:460px;height:auto;display:block;margin:0 auto;border-radius:8px;font-family:Consolas,'SF Mono',Menlo,'Courier New',monospace" role="img" aria-label="Daily token usage heatmap">
-<rect width="224" height="149" fill="#000"/>
-<defs><linearGradient id="thbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0.0" stop-color="#121512"/><stop offset="0.02" stop-color="#0e4429"/><stop offset="0.35" stop-color="#006d32"/><stop offset="0.7" stop-color="#26a641"/><stop offset="1.0" stop-color="#7ee787"/></linearGradient></defs>
-<rect x="8" y="8" width="11" height="11" rx="2" fill="#121512"><title>2026-08-30 · 0 tokens</title></rect>
-<rect x="8" y="21" width="11" height="11" rx="2" fill="#121512"><title>2026-08-31 · 0 tokens</title></rect>
-<rect x="8" y="34" width="11" height="11" rx="2" fill="#121512"><title>2026-09-01 · 0 tokens</title></rect>
-<rect x="8" y="47" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-02 · 25.8M tokens</title></rect>
-<rect x="8" y="60" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-03 · 25.8M tokens</title></rect>
-<rect x="8" y="73" width="11" height="11" rx="2" fill="#057534"><title>2026-09-04 · 16.7M tokens</title></rect>
-<rect x="8" y="86" width="11" height="11" rx="2" fill="#0e4429"><title>2026-09-05 · 695.4K tokens</title></rect>
-<rect x="21" y="8" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-06 · 25.8M tokens</title></rect>
-<rect x="21" y="21" width="11" height="11" rx="2" fill="#0a512c"><title>2026-09-07 · 2.1M tokens</title></rect>
-<rect x="21" y="34" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-08 · 25.8M tokens</title></rect>
-<rect x="21" y="47" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-09 · 25.8M tokens</title></rect>
-<rect x="21" y="60" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-10 · 25.8M tokens</title></rect>
-<rect x="21" y="73" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-11 · 25.8M tokens</title></rect>
-<rect x="21" y="86" width="11" height="11" rx="2" fill="#0c4a2a"><title>2026-09-12 · 1.4M tokens</title></rect>
-<rect x="34" y="8" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-13 · 25.8M tokens</title></rect>
-<rect x="34" y="21" width="11" height="11" rx="2" fill="#121512"><title>2026-09-14 · 0 tokens</title></rect>
-<rect x="34" y="34" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-15 · 25.8M tokens</title></rect>
-<rect x="34" y="47" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-16 · 25.8M tokens</title></rect>
-<rect x="34" y="60" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-17 · 25.8M tokens</title></rect>
-<rect x="34" y="73" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-18 · 25.8M tokens</title></rect>
-<rect x="34" y="86" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-19 · 25.8M tokens</title></rect>
-<rect x="47" y="8" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-20 · 25.8M tokens</title></rect>
-<rect x="47" y="21" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-21 · 25.8M tokens</title></rect>
-<rect x="47" y="34" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-22 · 25.8M tokens</title></rect>
-<rect x="47" y="47" width="11" height="11" rx="2" fill="#1e993e"><title>2026-09-23 · 88.6M tokens</title></rect>
-<rect x="47" y="60" width="11" height="11" rx="2" fill="#1e993e"><title>2026-09-24 · 88.6M tokens</title></rect>
-<rect x="47" y="73" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-25 · 25.8M tokens</title></rect>
-<rect x="47" y="86" width="11" height="11" rx="2" fill="#121512"><title>2026-09-26 · 0 tokens</title></rect>
-<rect x="60" y="8" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-27 · 25.8M tokens</title></rect>
-<rect x="60" y="21" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-09-28 · 25.8M tokens</title></rect>
-<rect x="60" y="34" width="11" height="11" rx="2" fill="#037133"><title>2026-09-29 · 14.3M tokens</title></rect>
-<rect x="60" y="47" width="11" height="11" rx="2" fill="#0c8037"><title>2026-09-30 · 27.3M tokens</title></rect>
-<rect x="60" y="60" width="11" height="11" rx="2" fill="#121512"><title>2026-10-01 · 0 tokens</title></rect>
-<rect x="60" y="73" width="11" height="11" rx="2" fill="#121512"><title>2026-10-02 · 0 tokens</title></rect>
-<rect x="60" y="86" width="11" height="11" rx="2" fill="#0c7e37"><title>2026-10-03 · 25.8M tokens</title></rect>
-<rect x="73" y="8" width="11" height="11" rx="2" fill="#121512"><title>2026-10-04 · 0 tokens</title></rect>
-<rect x="73" y="21" width="11" height="11" rx="2" fill="#121512"><title>2026-10-05 · 0 tokens</title></rect>
-<rect x="73" y="34" width="11" height="11" rx="2" fill="#121512"><title>2026-10-06 · 0 tokens</title></rect>
-<rect x="73" y="47" width="11" height="11" rx="2" fill="#108538"><title>2026-10-07 · 34.4M tokens</title></rect>
-<rect x="73" y="60" width="11" height="11" rx="2" fill="#19923c"><title>2026-10-08 · 64.7M tokens</title></rect>
-<rect x="73" y="73" width="11" height="11" rx="2" fill="#0c7f37"><title>2026-10-09 · 26.3M tokens</title></rect>
-<rect x="73" y="86" width="11" height="11" rx="2" fill="#121512"><title>2026-10-10 · 0 tokens</title></rect>
-<rect x="86" y="8" width="11" height="11" rx="2" fill="#138939"><title>2026-10-11 · 42.3M tokens</title></rect>
-<rect x="86" y="21" width="11" height="11" rx="2" fill="#25a541"><title>2026-10-12 · 151.1M tokens</title></rect>
-<rect x="86" y="34" width="11" height="11" rx="2" fill="#1c973d"><title>2026-10-13 · 78.4M tokens</title></rect>
-<rect x="86" y="47" width="11" height="11" rx="2" fill="#1f9b3e"><title>2026-10-14 · 96.4M tokens</title></rect>
-<rect x="86" y="60" width="11" height="11" rx="2" fill="#25a541"><title>2026-10-15 · 148.6M tokens</title></rect>
-<rect x="86" y="73" width="11" height="11" rx="2" fill="#7ee787"><title>2026-10-16 · 1.5B tokens</title></rect>
-<rect x="86" y="86" width="11" height="11" rx="2" fill="#22a040"><title>2026-10-17 · 123.2M tokens</title></rect>
-<rect x="99" y="8" width="11" height="11" rx="2" fill="#53c765"><title>2026-10-18 · 494.8M tokens</title></rect>
-<rect x="99" y="21" width="11" height="11" rx="2" fill="#34b14c"><title>2026-10-19 · 229.1M tokens</title></rect>
-<rect x="99" y="34" width="11" height="11" rx="2" fill="#3eb854"><title>2026-10-20 · 290.5M tokens</title></rect>
-<rect x="99" y="47" width="11" height="11" rx="2" fill="#22a03f"><title>2026-10-21 · 121.8M tokens</title></rect>
-<rect x="99" y="60" width="11" height="11" rx="2" fill="#26a641"><title>2026-10-22 · 157.5M tokens</title></rect>
-<rect x="99" y="73" width="11" height="11" rx="2" fill="#1d983d"><title>2026-10-23 · 82.8M tokens</title></rect>
-<rect x="99" y="86" width="11" height="11" rx="2" fill="#46be5b"><title>2026-10-24 · 358.5M tokens</title></rect>
-<rect x="112" y="8" width="11" height="11" rx="2" fill="#18913c"><title>2026-10-25 · 61.5M tokens</title></rect>
-<rect x="112" y="21" width="11" height="11" rx="2" fill="#19923c"><title>2026-10-26 · 63.2M tokens</title></rect>
-<rect x="112" y="34" width="11" height="11" rx="2" fill="#1b953d"><title>2026-10-27 · 73.1M tokens</title></rect>
-<rect x="112" y="47" width="11" height="11" rx="2" fill="#1f9c3e"><title>2026-10-28 · 100.7M tokens</title></rect>
-<rect x="112" y="60" width="11" height="11" rx="2" fill="#1b963d"><title>2026-10-29 · 76.8M tokens</title></rect>
-<rect x="112" y="73" width="11" height="11" rx="2" fill="#209d3f"><title>2026-10-30 · 102.9M tokens</title></rect>
-<rect x="112" y="86" width="11" height="11" rx="2" fill="#1d983d"><title>2026-10-31 · 83.8M tokens</title></rect>
-<rect x="125" y="8" width="11" height="11" rx="2" fill="#0e8238"><title>2026-11-01 · 30.5M tokens</title></rect>
-<rect x="125" y="21" width="11" height="11" rx="2" fill="#057534"><title>2026-11-02 · 16.8M tokens</title></rect>
-<rect x="125" y="34" width="11" height="11" rx="2" fill="#0a7c36"><title>2026-11-03 · 23.1M tokens</title></rect>
-<rect x="125" y="47" width="11" height="11" rx="2" fill="#138939"><title>2026-11-04 · 42.1M tokens</title></rect>
-<rect x="125" y="60" width="11" height="11" rx="2" fill="#18913b"><title>2026-11-05 · 60.3M tokens</title></rect>
-<rect x="125" y="73" width="11" height="11" rx="2" fill="#58cb68"><title>2026-11-06 · 559.2M tokens</title></rect>
-<rect x="125" y="86" width="11" height="11" rx="2" fill="#209d3f"><title>2026-11-07 · 104.3M tokens</title></rect>
-<rect x="138" y="8" width="11" height="11" rx="2" fill="#219e3f"><title>2026-11-08 · 109.0M tokens</title></rect>
-<rect x="138" y="21" width="11" height="11" rx="2" fill="#229f3f"><title>2026-11-09 · 116.9M tokens</title></rect>
-<rect x="138" y="34" width="11" height="11" rx="2" fill="#1b963d"><title>2026-11-10 · 75.2M tokens</title></rect>
-<rect x="138" y="47" width="11" height="11" rx="2" fill="#23a140"><title>2026-11-11 · 126.3M tokens</title></rect>
-<rect x="138" y="60" width="11" height="11" rx="2" fill="#1b953d"><title>2026-11-12 · 73.0M tokens</title></rect>
-<rect x="138" y="73" width="11" height="11" rx="2" fill="#209d3f"><title>2026-11-13 · 105.1M tokens</title></rect>
-<rect x="138" y="86" width="11" height="11" rx="2" fill="#24a340"><title>2026-11-14 · 135.4M tokens</title></rect>
-<rect x="151" y="8" width="11" height="11" rx="2" fill="#24a440"><title>2026-11-15 · 142.3M tokens</title></rect>
-<rect x="151" y="21" width="11" height="11" rx="2" fill="#229f3f"><title>2026-11-16 · 117.2M tokens</title></rect>
-<rect x="151" y="34" width="11" height="11" rx="2" fill="#28a743"><title>2026-11-17 · 167.0M tokens</title></rect>
-<rect x="151" y="47" width="11" height="11" rx="2" fill="#219f3f"><title>2026-11-18 · 114.2M tokens</title></rect>
-<rect x="151" y="60" width="11" height="11" rx="2" fill="#209c3e"><title>2026-11-19 · 102.4M tokens</title></rect>
-<rect x="151" y="73" width="11" height="11" rx="2" fill="#27a742"><title>2026-11-20 · 161.5M tokens</title></rect>
-<rect x="151" y="86" width="11" height="11" rx="2" fill="#1d993e"><title>2026-11-21 · 87.0M tokens</title></rect>
-<rect x="164" y="8" width="11" height="11" rx="2" fill="#18903b"><title>2026-11-22 · 59.1M tokens</title></rect>
-<rect x="164" y="21" width="11" height="11" rx="2" fill="#18913b"><title>2026-11-23 · 60.2M tokens</title></rect>
-<rect x="164" y="34" width="11" height="11" rx="2" fill="#138939"><title>2026-11-24 · 42.7M tokens</title></rect>
-<rect x="164" y="47" width="11" height="11" rx="2" fill="#128839"><title>2026-11-25 · 40.6M tokens</title></rect>
-<rect x="164" y="60" width="11" height="11" rx="2" fill="#168e3b"><title>2026-11-26 · 52.9M tokens</title></rect>
-<rect x="164" y="73" width="11" height="11" rx="2" fill="#158c3a"><title>2026-11-27 · 48.2M tokens</title></rect>
-<rect x="164" y="86" width="11" height="11" rx="2" fill="#1d983d"><title>2026-11-28 · 84.8M tokens</title></rect>
-<rect x="177" y="8" width="11" height="11" rx="2" fill="#1a943c"><title>2026-11-29 · 71.0M tokens</title></rect>
-<rect x="177" y="21" width="11" height="11" rx="2" fill="#1b953d"><title>2026-11-30 · 73.8M tokens</title></rect>
-<rect x="177" y="34" width="11" height="11" rx="2" fill="#148b3a"><title>2026-12-01 · 46.1M tokens</title></rect>
-<rect x="177" y="47" width="11" height="11" rx="2" fill="#128839"><title>2026-12-02 · 40.0M tokens</title></rect>
-<rect x="177" y="60" width="11" height="11" rx="2" fill="#25a440"><title>2026-12-03 · 143.5M tokens</title></rect>
-<rect x="177" y="73" width="11" height="11" rx="2" fill="#027133"><title>2026-12-04 · 13.8M tokens</title></rect>
-<rect x="177" y="86" width="11" height="11" rx="2" fill="#158d3a"><title>2026-12-05 · 49.8M tokens</title></rect>
-<rect x="190" y="8" width="11" height="11" rx="2" fill="#0b7d36"><title>2026-12-06 · 24.3M tokens</title></rect>
-<rect x="190" y="21" width="11" height="11" rx="2" fill="#24a440"><title>2026-12-07 · 141.6M tokens</title></rect>
-<rect x="190" y="34" width="11" height="11" rx="2" fill="#19923c"><title>2026-12-08 · 63.9M tokens</title></rect>
-<rect x="190" y="47" width="11" height="11" rx="2" fill="#0c7f37"><title>2026-12-09 · 26.5M tokens</title></rect>
-<rect x="190" y="60" width="11" height="11" rx="2" fill="#128839"><title>2026-12-10 · 39.5M tokens</title></rect>
-<rect x="190" y="73" width="11" height="11" rx="2" fill="#027033"><title>2026-12-11 · 13.4M tokens</title></rect>
-<rect x="190" y="86" width="11" height="11" rx="2" fill="#0d8137"><title>2026-12-12 · 29.4M tokens</title></rect>
-<rect x="203" y="8" width="11" height="11" rx="2" fill="#047434"><title>2026-12-13 · 15.9M tokens</title></rect>
-<rect x="203" y="86" width="11" height="11" rx="2" fill="#128839"><title>2026-12-19 · 41.1M tokens</title></rect>
-<rect x="8" y="105" width="206" height="10" rx="2" fill="url(#thbar)"/>
-<text x="8.0" y="127" font-size="9" fill="#8b949e" text-anchor="start">0</text>
-<text x="75.77766984462473" y="127" font-size="9" fill="#8b949e" text-anchor="middle">10<tspan dy="-3.5" font-size="6.5">7</tspan></text>
-<text x="139.43533968924945" y="127" font-size="9" fill="#8b949e" text-anchor="middle">10<tspan dy="-3.5" font-size="6.5">8</tspan></text>
-<text x="203.09300953387418" y="127" font-size="9" fill="#8b949e" text-anchor="end">10<tspan dy="-3.5" font-size="6.5">9</tspan></text>
-<text x="111.0" y="140" font-size="9" fill="#8b949e" text-anchor="middle">Total = 9.0B</text>
-</svg>
-      <!-- token-heatmap:end -->
-    </div></header>
-
-    <main class="content">
-      <section class="section" id="about">
-        <h2 class="section-title">About</h2>
-        <div class="section-body intro-copy">
-          <p>My research focuses on band theory and methods for calculating the electronic structure of condensed matter. My current work explores how advanced deep learning techniques can accelerate or even replace conventional self-consistent field calculations in density functional theory. I also have a strong interest in the statistical physics of neural networks.</p>
-          <div class="cta-row"><a class="button-link" href="mailto:flotsg@mail.ustc.edu.cn">📧 Email me</a></div>
         </div>
-      </section>
-
-      <section class="section" id="education"><h2 class="section-title">Education</h2><div class="section-body timeline">
-        <div class="card timeline-item"><div class="experience-item"><img src="assets/img/ustc.png" alt="USTC logo" class="institution-logo"><div class="experience-content"><p class="exp-title"><strong>University of Science and Technology of China</strong></p><p class="exp-detail">Ph.D. student in Intelligence Science &amp; Technology · School of Artificial Intelligence and Data Science</p><p class="exp-detail">Supervisor: <a href="https://sz.ustc.edu.cn/rcdw_show/221.html" target="_blank" rel="noopener">Prof. Zhicheng Zhong</a></p><p class="exp-period">2026.09 – Present</p></div></div></div>
-        <div class="card timeline-item"><div class="experience-item"><img src="assets/img/whu.png" alt="Wuhan University logo" class="institution-logo"><div class="experience-content"><p class="exp-title"><strong>Wuhan University</strong></p><p class="exp-detail">M.Sc. in Electronic Science &amp; Technology · School of Integrated Circuits</p><p class="exp-period">2023.09 – 2026.06</p></div></div></div>
-        <div class="card timeline-item"><div class="experience-item"><img src="assets/img/wut.png" alt="Wuhan University of Technology logo" class="institution-logo"><div class="experience-content"><p class="exp-title"><strong>Wuhan University of Technology</strong></p><p class="exp-detail">B.Eng. in Communications Engineering · School of Information Engineering</p><p class="exp-detail">Supervisor: <a href="https://www.researchgate.net/profile/Liu-Xuedong-2/research" target="_blank" rel="noopener">Assoc. Prof. Xuedong Liu</a></p><p class="exp-period">2019.09 – 2023.06</p></div></div></div>
-        <div class="card timeline-item compact-timeline"><div class="experience-item"><img src="assets/img/ouhai-middle-school.jpg" alt="Ouhai Middle School logo" class="institution-logo"><div class="experience-content"><p class="exp-title"><strong>Ouhai High School</strong></p><p class="exp-detail">Wenzhou, Zhejiang</p><p class="exp-period">2016.09 – 2019.06</p></div></div></div>
+      </div>
+    </section>
+    <section class="section" id="education"><h2 class="section-title">Education</h2><div class="section-body timeline">
+        <div class="timeline-item"><div class="experience-item"><img src="assets/img/ustc.png" alt="USTC logo" class="institution-logo"><div class="experience-content"><p class="exp-title"><strong>University of Science and Technology of China</strong></p><p class="exp-detail">Ph.D. student in Intelligence Science &amp; Technology · School of Artificial Intelligence and Data Science</p><p class="exp-detail">Supervisor: <a href="https://sz.ustc.edu.cn/rcdw_show/221.html" target="_blank" rel="noopener">Prof. Zhicheng Zhong</a></p><p class="exp-period">2026.09 – Present</p></div></div></div>
+        <div class="timeline-item"><div class="experience-item"><img src="assets/img/whu.png" alt="Wuhan University logo" class="institution-logo"><div class="experience-content"><p class="exp-title"><strong>Wuhan University</strong></p><p class="exp-detail">M.Sc. in Electronic Science &amp; Technology · School of Integrated Circuits</p><p class="exp-period">2023.09 – 2026.06</p></div></div></div>
+        <div class="timeline-item"><div class="experience-item"><img src="assets/img/wut.png" alt="Wuhan University of Technology logo" class="institution-logo"><div class="experience-content"><p class="exp-title"><strong>Wuhan University of Technology</strong></p><p class="exp-detail">B.Eng. in Communications Engineering · School of Information Engineering</p><p class="exp-detail">Supervisor: <a href="https://www.researchgate.net/profile/Liu-Xuedong-2/research" target="_blank" rel="noopener">Assoc. Prof. Xuedong Liu</a></p><p class="exp-period">2019.09 – 2023.06</p></div></div></div>
+        <div class="timeline-item compact-timeline"><div class="experience-item"><img src="assets/img/ouhai-middle-school.jpg" alt="Ouhai Middle School logo" class="institution-logo"><div class="experience-content"><p class="exp-title"><strong>Ouhai High School</strong></p><p class="exp-detail">Wenzhou, Zhejiang</p><p class="exp-period">2016.09 – 2019.06</p></div></div></div>
       </div></section>
 
       <section class="section" id="publications">
         <div class="section-heading-row"><h2 class="section-title">Publications</h2><a class="section-more" href="https://scholar.google.com/citations?user=obJPkcYAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar ↗</a></div>
         <p class="section-note">* Corresponding author</p>
         <div class="section-body publications"><ol class="bibliography">
-          <li><article class="pub-row"><img class="pub-image" src="assets/img/illustration-bsr.jpg" alt="Illustration of evidence-censored bilinear sequence regression"><div class="pub-content"><div class="pub-meta"><span class="pub-year">2026</span><span class="pub-venue">Preprint</span></div><h3 class="title"><a href="https://arxiv.org/abs/2612.20949v1" target="_blank" rel="noopener">Tracing Hallucination in High-Dimensional Long-Sequence Models via Statistical Physics</a></h3><div class="author"><strong>Yuxuan Zeng</strong>*</div><div class="periodical">arXiv preprint</div><div class="links"><a href="https://arxiv.org/abs/2612.20949v1" target="_blank" rel="noopener">Preprint</a></div><details><summary>Abstract</summary><p>Large language models (LLMs) frequently hallucinate, delivering fluent yet unsupported answers beyond their training evidence even after refusal training. Why unsupported answering persists across scales, and how much reflects intrinsic statistical limits rather than optimization failure, remains poorly understood in complex architectures. We trace these mechanisms via statistical physics in a solvable high-dimensional model of evidence-aware selective prediction: low-width bilinear sequence regression paired with an evidence-censoring channel that reveals the exact target when evidence is strong and refuses otherwise. Replica-symmetric mean-field theory uncovers a sharp structural law: evidence censoring is neither additive noise nor random erasure. Combining exact answered equations with convex refusal slabs accelerates weak recovery, preserves a finite exact-recovery threshold, and shifts critical error extinction from linear to quadratic scaling (rounding continuously back to linear along a universal curve under smooth refusal). Between weak and exact recovery, unsupported answering traces a non-monotonic partial-knowledge dome that persists under Bayes-optimal Chow abstention, even as fixed-coverage selective risk strictly decreases with knowledge. Finite-size message passing, spectral and non-convex benchmarks, controlled gradient-descent ablations, and a two-layer Transformer on correlated sequences corroborate our phase diagram.</p></details></div></article></li>
-          <li><article class="pub-row"><img class="pub-image" src="assets/img/publications/2312.PNG" alt="NeurFock workflow and Kohn-Sham energy landscape"><div class="pub-content"><div class="pub-meta"><span class="pub-year">2026</span><span class="pub-venue">Preprint</span></div><h3 class="title"><a href="https://arxiv.org/abs/2612.11410" target="_blank" rel="noopener">Navigating the Kohn-Sham Energy Landscape with Neural Fock Flow</a></h3><div class="author"><strong>Yuxuan Zeng</strong>, Xiaodong Cao, Taoyuze Lv*, Zhicheng Zhong*</div><div class="periodical">arXiv preprint</div><div class="links"><a href="https://arxiv.org/abs/2612.11410" target="_blank" rel="noopener">Preprint</a></div><details><summary>Abstract</summary><p>Determining the ground-state (GS) electronic structure of solids can be regarded as a constrained variational problem, yet prevailing deep-learning methods for density functional theory remain confined to static inference from crystal structures. Here, we introduce NeurFock to shift toward learning self-consistent (SC) electronic dynamics via a continuous Riemannian gradient flow on the Grassmann manifold. Driven by a learned real-space exchange-correlation potential, this flow steers electronic states to SC solutions while resolving distinct local minima. Guided solely by this potential, converged flows faithfully reconstruct electronic properties across complex unseen configurations and chemically diverse crystals. Interestingly, NeurFock naturally captures SC responses to external perturbations, offering broader physical applicability than static models. These results demonstrate that SC electronic dynamics is learnable, moving beyond structure-to-property mappings to help bridge the gap between artificial intelligence and realistic electronic-structure theory.</p></details></div></article></li>
-          <li><article class="pub-row"><img class="pub-image" src="assets/img/publications/sad-demo.jpg" alt="AIDEN real-space charge density prediction demo"><div class="pub-content"><div class="pub-meta"><span class="pub-year">2026</span><span class="pub-venue">ICLR 2027 · Under Review</span></div><h3 class="title"><a href="https://arxiv.org/abs/2609.14906" target="_blank" rel="noopener">Neural-Network Solutions to Real-Space Charge Density and Generalization</a></h3><div class="author"><strong>Yuxuan Zeng</strong>, Taoyuze Lv*, Zhicheng Zhong*</div><div class="periodical">Int. Conf. Learn. Represent. 2027 (under review) · CCF-A</div><div class="links"><a href="https://arxiv.org/abs/2609.14906" target="_blank" rel="noopener">Preprint</a><a href="https://github.com/FlorianTseng/AIDEN" target="_blank" rel="noopener">Code &amp; Data</a></div><details><summary>Abstract</summary><p>Ground-state charge density determines ground-state observables, but conventional Kohn-Sham density functional theory requires iterative self-consistent-field calculations. We introduce AIDEN, an Atomic-Interaction Density Equivariant Network for continuous real-space charge-density prediction. AIDEN separates element-dependent one-center density from environment-induced density redistribution, models the latter with atom- and edge-centered tensor correlations, and reconstructs density at arbitrary coordinates through a continuous low-rank Gaussian decoder. The model achieves state-of-the-art accuracy on periodic crystal benchmarks, remains competitive for molecular systems, and exhibits zero-shot transfer across structurally distinct out-of-distribution cases. Its grid-independent reuse of atomic encodings also enables substantially faster inference than baseline models and full self-consistent-field calculations.</p></details></div></article></li>
-          <li><article class="pub-row"><img class="pub-image" src="assets/img/publications/tecsa-gnn.png" alt="Multiscale graph neural network diagram"><div class="pub-content"><div class="pub-meta"><span class="pub-year">2026</span><span class="pub-venue">Physical Review Applied</span></div><h3 class="title"><a href="https://link.aps.org/doi/10.1103/m8nb-bbp8" target="_blank" rel="noopener">Learning Thermoelectric Transport from Crystal Structures via Multiscale Graph Neural Network</a></h3><div class="author"><strong>Yuxuan Zeng</strong>, Wei Cao*, Yijing Zuo, Fang Lyu, Wenhao Xie, Tan Peng, Yue Hou, Ling Miao, Ziyu Wang*, Jing Shi</div><div class="periodical">Physical Review Applied · SCI Q2</div><div class="links"><a href="https://link.aps.org/doi/10.1103/m8nb-bbp8" target="_blank" rel="noopener">Paper</a><a href="https://github.com/FlorianTseng/TECSA-GNN" target="_blank" rel="noopener">Code &amp; Data</a></div><details><summary>Abstract</summary><p>Graph neural networks (GNNs) are designed to extract latent patterns from graph-structured data, making them particularly well suited for crystal representation learning. Here, we propose a GNN model tailored for estimating electronic transport coefficients in inorganic thermoelectric crystals. The model encodes crystal structures and physicochemical properties in a multiscale manner, encompassing global, atomic, bond, and angular levels. It achieves state-of-the-art performance on benchmark datasets with remarkable extrapolative capability. By combining the proposed GNN with <em>ab initio</em> calculations, we successfully identify compounds exhibiting outstanding electronic transport properties and further perform interpretability analyses from both global and atomic perspectives, tracing the origins of their distinct transport behaviors. Interestingly, the decision process of the model naturally reveals underlying physical patterns, offering new insights into computer-assisted materials design.</p></details></div></article></li>
-          <li><article class="pub-row"><img class="pub-image cover-image" src="assets/img/publications/ltc-cover.png" alt="Materials Futures cover artwork"><div class="pub-content"><div class="pub-meta"><span class="pub-year">2025</span><span class="pub-venue">Materials Futures</span><span class="pub-venue highlight">Cover Story</span></div><h3 class="title"><a href="https://iopscience.iop.org/article/10.1088/2752-5724/ae08d0" target="_blank" rel="noopener">Accelerating the discovery of materials with expected thermal conductivity via a synergistic strategy of DFT and interpretable deep learning</a></h3><div class="author"><strong>Yuxuan Zeng</strong>, Wei Cao*, Yijing Zuo, Tan Peng, Yue Hou, Ling Miao, Ziyu Wang*, Jing Shi</div><div class="periodical">Materials Futures · SCI Q1</div><div class="links"><a href="https://iopscience.iop.org/article/10.1088/2752-5724/ae08d0" target="_blank" rel="noopener">Paper</a><a href="https://github.com/FlorianTseng/LTC-modeling" target="_blank" rel="noopener">Code &amp; Data</a></div><details><summary>Abstract</summary><p>Lattice thermal conductivity (LTC) is a critical parameter for thermal transport properties, playing a pivotal role in advancing thermoelectric materials and thermal management technologies. Traditional computational methods, such as density functional theory (DFT) and molecular dynamics (MD), are resource-intensive, limiting their applicability for high-throughput LTC prediction. While AI-driven approaches have made significant strides in material science, the trade-off between accuracy and interpretability remains a major bottleneck. In this study, we introduce an interpretable deep learning framework that enables rapid and accurate LTC prediction, effectively bridging the gap between interpretability and precision. Leveraging this framework, we identify and validate four promising thermal conductors/insulators using DFT and MD. Moreover, by combining sensitivity analysis with DFT calculations, we uncover novel insights into phonon thermal transport mechanisms, providing a deeper understanding of the underlying physics. This work not only accelerates the discovery of thermal materials but also sets a new benchmark for interpretable AI in material science.</p></details></div></article></li>
-          <li><article class="pub-row"><img class="pub-image" src="assets/img/publications/mpap.jpg" alt="Pulmonary pressure model visualization"><div class="pub-content"><div class="pub-meta"><span class="pub-year">2025</span><span class="pub-venue">npj Digital Medicine</span></div><h3 class="title"><a href="https://www.nature.com/articles/s41746-025-02233-6" target="_blank" rel="noopener">Artificial intelligence-driven multivariate integration for pulmonary arterial pressure prediction in pulmonary hypertension</a></h3><div class="author"><strong>Yuxuan Zeng</strong>, Gonghao Ling, Haojie Zhang, Wei Cao, Xuan Zheng*, Xiaoxian Deng, Lan Lan, Rongqing Sun, Xintian Liu, Lin Tian, Haibo Xu*, Ziyu Wang* &amp; Gangcheng Zhang*</div><div class="periodical">npj Digital Medicine · SCI Q1</div><div class="links"><a href="https://www.nature.com/articles/s41746-025-02233-6" target="_blank" rel="noopener">Paper</a><a href="https://www.nature.com/collections/fdghjcecib" target="_blank" rel="noopener">Collection</a><a href="https://github.com/FlorianTseng/mPAP-Pred" target="_blank" rel="noopener">Code &amp; Data</a></div><details><summary>Abstract</summary><p>Reliable machine learning techniques have vast potential in assisting clinical decision-making, including applications in bioinformatics and medical imaging analysis. However, AI-driven medical research is often limited by data scarcity, data quality, and the black-box nature of machine learning models. Thus, there is an urgent need for reliable surrogate models to overcome these challenges, enabling accurate learning from small datasets to guide clinical diagnosis. Here, we conducted a retrospective observational clinical study and proposed a data-driven predictive model that estimates mean pulmonary artery pressure (mPAP) based on individual patient clinical diagnostic features, enabling accurate assessment of pulmonary hypertension. Furthermore, we innovatively incorporate CMR-related features into the disease evaluation framework. Compared to traditional invasive measurement methods, this framework can not only accurately predict a patient’s mPAP using easily accessible noninvasive physiological features but also incorporate uncertainty quantification to extract qualitative patterns, aiding clinical diagnosis.</p></details></div></article></li>
-          <li><article class="pub-row"><img class="pub-image" src="assets/img/publications/te-power-factor.jpg" alt="Thermoelectric material structures and calculations"><div class="pub-content"><div class="pub-meta"><span class="pub-year">2025</span><span class="pub-venue">Applied Materials Today</span></div><h3 class="title"><a href="https://www.sciencedirect.com/science/article/pii/S2352940725000460" target="_blank" rel="noopener">A machine learning-based framework for predicting the power factor of thermoelectric materials</a></h3><div class="author"><strong>Yuxuan Zeng</strong>, Wei Cao*, Tan Peng, Yue Hou, Ling Miao, Ziyu Wang*, Jing Shi</div><div class="periodical">Applied Materials Today · SCI Q2</div><div class="links"><a href="https://www.sciencedirect.com/science/article/pii/S2352940725000460" target="_blank" rel="noopener">Paper</a><a href="https://github.com/FlorianTseng/TE-PF-Prediction" target="_blank" rel="noopener">Code &amp; Data</a></div><details><summary>Abstract</summary><p>Thermoelectric materials represent an innovative energy solution, capable of converting waste heat into usable electrical power. Recent advances have leveraged machine learning to identify new thermoelectric materials, yet challenges remain in balancing applicability, feature complexity, and interpretability. In this study, we introduce an interpretable framework based on ensemble learning and Magpie chemical element features to predict the power factor (PF) of various materials. Our approach yields approximate analytical expressions for PF using simple elemental features, providing both accuracy and transparency. We validate our predictions with density functional theory, successfully identifying two high-PF selenides as promising candidates for thermoelectric applications.</p></details></div></article></li>
-          <li><article class="pub-row"><img class="pub-image" src="assets/img/publications/wavetenet.png" alt="AI-guided multi-objective thermoelectric optimization workflow"><div class="pub-content"><div class="pub-meta"><span class="pub-year">2025</span><span class="pub-venue">Preprint</span></div><h3 class="title"><a href="https://arxiv.org/abs/2504.08258" target="_blank" rel="noopener">Accelerating Multi-Objective Collaborative Optimization of Doped Thermoelectric Materials via Artificial Intelligence</a></h3><div class="author"><strong>Yuxuan Zeng</strong>, Wenhao Xie, Wei Cao*, Tan Peng, Yue Hou, Ziyu Wang*, Jing Shi</div><div class="periodical">arXiv preprint</div><div class="links"><a href="https://arxiv.org/abs/2504.08258" target="_blank" rel="noopener">Preprint</a><a href="https://github.com/FlorianTseng/WaveTENet" target="_blank" rel="noopener">Code &amp; Data</a></div><details><summary>Abstract</summary><p>The thermoelectric performance of materials exhibits complex nonlinear dependencies on both elemental types and their proportions, rendering traditional trial-and-error approaches inefficient and time-consuming for material discovery. In this work, we present a deep learning model capable of accurately predicting thermoelectric properties of doped materials directly from their chemical formulas, achieving state-of-the-art performance. To enhance interpretability, we further incorporate sensitivity analysis techniques to elucidate how physical descriptors affect the thermoelectric figure of merit (<em>zT</em>). Moreover, we establish a coupled framework that integrates a surrogate model with a multi-objective genetic algorithm to efficiently explore the vast compositional space for high-performance candidates. Experimental validation confirms the discovery of a novel thermoelectric material with superior <em>zT</em> values in the medium-temperature regime.</p></details></div></article></li>
+          <li>
+            <span class="badge preprint">arXiv</span>
+            <div>
+              <h3 class="title"><a href="https://arxiv.org/abs/2612.20949v1" target="_blank" rel="noopener">Tracing Hallucination in High-Dimensional Long-Sequence Models via Statistical Physics</a></h3>
+              <div class="author"><strong>Yuxuan Zeng</strong><sup>*</sup></div>
+              <div><em>arXiv preprint</em>, 2026</div>
+              <div class="links"><a href="https://arxiv.org/abs/2612.20949v1" target="_blank" rel="noopener">Preprint</a></div>
+            </div>
+          </li>
+          <li>
+            <span class="badge preprint">arXiv</span>
+            <div>
+              <h3 class="title"><a href="https://arxiv.org/abs/2612.11410" target="_blank" rel="noopener">Navigating the Kohn-Sham Energy Landscape with Neural Fock Flow</a></h3>
+              <div class="author"><strong>Yuxuan Zeng</strong>, Xiaodong Cao, Taoyuze Lv<sup>*</sup>, Zhicheng Zhong<sup>*</sup></div>
+              <div><em>arXiv preprint</em>, 2026</div>
+              <div class="links"><a href="https://arxiv.org/abs/2612.11410" target="_blank" rel="noopener">Preprint</a></div>
+            </div>
+          </li>
+          <li>
+            <span class="badge preprint">arXiv</span>
+            <div>
+              <h3 class="title"><a href="https://arxiv.org/abs/2609.14906" target="_blank" rel="noopener">Neural-Network Solutions to Real-Space Charge Density and Generalization</a></h3>
+              <div class="author"><strong>Yuxuan Zeng</strong>, Taoyuze Lv<sup>*</sup>, Zhicheng Zhong<sup>*</sup></div>
+              <div><em>arXiv preprint</em>, 2026</div>
+              <div class="links"><span>ICLR 2027 · Under review</span><a href="https://arxiv.org/abs/2609.14906" target="_blank" rel="noopener">Preprint</a><a href="https://github.com/FlorianTseng/AIDEN" target="_blank" rel="noopener">Code &amp; Data</a></div>
+            </div>
+          </li>
+          <li>
+            <span class="badge physics">Phys. Rev. Appl.</span>
+            <div>
+              <h3 class="title"><a href="https://link.aps.org/doi/10.1103/m8nb-bbp8" target="_blank" rel="noopener">Learning Thermoelectric Transport from Crystal Structures via Multiscale Graph Neural Network</a></h3>
+              <div class="author"><strong>Yuxuan Zeng</strong>, Wei Cao<sup>*</sup>, Yijing Zuo, Fang Lyu, Wenhao Xie, Tan Peng, Yue Hou, Ling Miao, Ziyu Wang<sup>*</sup>, Jing Shi</div>
+              <div><em>Physical Review Applied</em>, 2026</div>
+              <div class="links"><a href="https://link.aps.org/doi/10.1103/m8nb-bbp8" target="_blank" rel="noopener">Paper</a><a href="https://github.com/FlorianTseng/TECSA-GNN" target="_blank" rel="noopener">Code &amp; Data</a></div>
+            </div>
+          </li>
+          <li>
+            <span class="badge materials">Mater. Futures</span>
+            <div>
+              <h3 class="title"><a href="https://iopscience.iop.org/article/10.1088/2752-5724/ae08d0" target="_blank" rel="noopener">Accelerating the discovery of materials with expected thermal conductivity via a synergistic strategy of DFT and interpretable deep learning</a></h3>
+              <div class="author"><strong>Yuxuan Zeng</strong>, Wei Cao<sup>*</sup>, Yijing Zuo, Tan Peng, Yue Hou, Ling Miao, Ziyu Wang<sup>*</sup>, Jing Shi</div>
+              <div><em>Materials Futures</em>, 2025</div>
+              <div class="links"><span>Cover Story</span><a href="https://iopscience.iop.org/article/10.1088/2752-5724/ae08d0" target="_blank" rel="noopener">Paper</a><a href="https://github.com/FlorianTseng/LTC-modeling" target="_blank" rel="noopener">Code &amp; Data</a></div>
+            </div>
+          </li>
+          <li>
+            <span class="badge medicine">npj Digit. Med.</span>
+            <div>
+              <h3 class="title"><a href="https://www.nature.com/articles/s41746-025-02233-6" target="_blank" rel="noopener">Artificial intelligence-driven multivariate integration for pulmonary arterial pressure prediction in pulmonary hypertension</a></h3>
+              <div class="author"><strong>Yuxuan Zeng</strong>, Gonghao Ling, Haojie Zhang, Wei Cao, Xuan Zheng<sup>*</sup>, Xiaoxian Deng, Lan Lan, Rongqing Sun, Xintian Liu, Lin Tian, Haibo Xu<sup>*</sup>, Ziyu Wang<sup>*</sup> &amp; Gangcheng Zhang<sup>*</sup></div>
+              <div><em>npj Digital Medicine</em>, 2025</div>
+              <div class="links"><a href="https://www.nature.com/articles/s41746-025-02233-6" target="_blank" rel="noopener">Paper</a><a href="https://www.nature.com/collections/fdghjcecib" target="_blank" rel="noopener">Collection</a><a href="https://github.com/FlorianTseng/mPAP-Pred" target="_blank" rel="noopener">Code &amp; Data</a></div>
+            </div>
+          </li>
+          <li>
+            <span class="badge materials">Appl. Mater. Today</span>
+            <div>
+              <h3 class="title"><a href="https://www.sciencedirect.com/science/article/pii/S2352940725000460" target="_blank" rel="noopener">A machine learning-based framework for predicting the power factor of thermoelectric materials</a></h3>
+              <div class="author"><strong>Yuxuan Zeng</strong>, Wei Cao<sup>*</sup>, Tan Peng, Yue Hou, Ling Miao, Ziyu Wang<sup>*</sup>, Jing Shi</div>
+              <div><em>Applied Materials Today</em>, 2025</div>
+              <div class="links"><a href="https://www.sciencedirect.com/science/article/pii/S2352940725000460" target="_blank" rel="noopener">Paper</a><a href="https://github.com/FlorianTseng/TE-PF-Prediction" target="_blank" rel="noopener">Code &amp; Data</a></div>
+            </div>
+          </li>
+          <li>
+            <span class="badge preprint">arXiv</span>
+            <div>
+              <h3 class="title"><a href="https://arxiv.org/abs/2504.08258" target="_blank" rel="noopener">Accelerating Multi-Objective Collaborative Optimization of Doped Thermoelectric Materials via Artificial Intelligence</a></h3>
+              <div class="author"><strong>Yuxuan Zeng</strong>, Wenhao Xie, Wei Cao<sup>*</sup>, Tan Peng, Yue Hou, Ziyu Wang<sup>*</sup>, Jing Shi</div>
+              <div><em>arXiv preprint</em>, 2025</div>
+              <div class="links"><a href="https://arxiv.org/abs/2504.08258" target="_blank" rel="noopener">Preprint</a><a href="https://github.com/FlorianTseng/WaveTENet" target="_blank" rel="noopener">Code &amp; Data</a></div>
+            </div>
+          </li>
         </ol></div>
-        <script>
-          (function () {
-            const grid = document.querySelector('#publications ol.bibliography');
-            if (!grid) return;
-            const gap = 10;
-            let pending = false, observedWidth = -1;
-            function planBands(heights, widths, count, gap, opened) {
-              const dp = Array(count + 1).fill(null);
-              dp[count] = { cost: 0, bands: [] };
-              for (let start = count - 1; start >= 0; start--) {
-                for (let size = 1; size <= Math.min(7, count - start); size++) {
-                  const tail = dp[start + size];
-                  if (!tail) continue;
-                  const accept = (band, score) => {
-                    const cost = score + tail.cost + (tail.bands.length ? gap : 0);
-                    if (!dp[start] || cost < dp[start].cost) dp[start] = { cost, bands: [band, ...tail.bands] };
-                  };
-                  if (size === 1) {
-                    const h = heights.full[start];
-                    // Keep ordinary cards in multi-card bands; an expanded abstract may use full width.
-                    if (count === 1 || opened[start]) accept({ height: h, columns: [{ width: widths.full, items: [{ index: start, height: h }] }] }, h + (count === 1 ? 0 : 80));
-                    continue;
-                  }
-                  for (let k = 0; k < widths.pairs.length; k++) {
-                    const pair = widths.pairs[k];
-                    for (let mask = 1; mask < (1 << (size - 1)); mask++) {
-                      const cols = [[], []], totals = [0, 0];
-                      let lastTop = -1, lastSide = 0, ordered = true;
-                      for (let j = 0; j < size; j++) {
-                        const side = j === 0 ? 0 : ((mask >> (j - 1)) & 1);
-                        const top = totals[side] + (cols[side].length ? gap : 0);
-                        if (top < lastTop - 0.01 || (Math.abs(top - lastTop) < 0.01 && side < lastSide)) { ordered = false; break; }
-                        const h = heights.pairs[k][side][start + j];
-                        cols[side].push({ index: start + j, height: h });
-                        totals[side] = top + h;
-                        lastTop = top;
-                        lastSide = side;
-                      }
-                      if (!ordered || !cols[1].length) continue;
-                      const height = Math.max(...totals);
-                      const extras = totals.map((h, side) => (height - h) / cols[side].length);
-                      // Prefer genuinely compact bands and minimize per-card expansion.
-                      const maxExtra = Math.max(...extras);
-                      const score = height + 3.0 * maxExtra + 0.35 * Math.abs(totals[0] - totals[1]) + 0.025 * Math.abs(pair[0] - pair[1]);
-                      const columns = cols.map((items, side) => ({ width: pair[side], items: items.map(item => ({ index: item.index, height: item.height + extras[side] })) }));
-                      accept({ height, columns }, score);
-                    }
-                  }
-                }
-              }
-              return dp[0]?.bands || null;
-            }
-            function layout() {
-              pending = false;
-              const width = grid.clientWidth;
-              if (!width) return;
-              observedWidth = width;
-              const cards = Array.from(grid.children).filter(card => card.matches('li'));
-              const single = () => {
-                grid.classList.remove('pub-packed', 'pub-measuring');
-                grid.classList.add('pub-single');
-                grid.style.removeProperty('height');
-              };
-              if (width < 480 || cards.length < 2) { single(); return; }
-              grid.classList.remove('pub-single');
-              grid.classList.add('pub-packed', 'pub-measuring');
-              const available = width - gap;
-              const pairs = [];
-              // Search fractional column widths, keeping titles and figures legible.
-              const min = Math.max(215, Math.round(available * 0.34));
-              for (let left = min; left <= available - min; left += Math.max(4, Math.round(available * 0.02))) {
-                pairs.push([left, available - left]);
-              }
-              pairs.push([Math.floor(available / 2), Math.ceil(available / 2)]);
-              // Measure real DOM heights with the original image proportions and text wrapping.
-              const cache = new Map();
-              function measure(w) {
-                if (!cache.has(w)) {
-                  cards.forEach(card => card.style.setProperty('--pub-width', w + 'px'));
-                  cache.set(w, cards.map(card => Math.ceil(card.getBoundingClientRect().height) + 1));
-                }
-                return cache.get(w);
-              }
-              const heights = { full: measure(width), pairs: pairs.map(pair => pair.map(measure)) };
-              const opened = cards.map(card => !!card.querySelector('details[open]'));
-              const bands = planBands(heights, { full: width, pairs }, cards.length, gap, opened);
-              if (!bands) { single(); return; }
-              let y = 0;
-              bands.forEach(band => {
-                let x = 0;
-                band.columns.forEach(column => {
-                  let top = y;
-                  column.items.forEach(item => {
-                    const card = cards[item.index];
-                    card.style.setProperty('--pub-x', x + 'px');
-                    card.style.setProperty('--pub-y', top + 'px');
-                    card.style.setProperty('--pub-width', column.width + 'px');
-                    card.style.setProperty('--pub-height', item.height + 'px');
-                    top += item.height + gap;
-                  });
-                  x += column.width + gap;
-                });
-                y += band.height + gap;
-              });
-              grid.style.height = Math.max(0, y - gap) + 'px';
-              grid.classList.remove('pub-measuring');
-            }
-            function schedule() {
-              if (!pending) {
-                pending = true;
-                requestAnimationFrame(layout);
-              }
-            }
-            if ('ResizeObserver' in window) {
-              new ResizeObserver(() => {
-                if (grid.clientWidth !== observedWidth) schedule();
-              }).observe(grid);
-            }
-            window.addEventListener('resize', schedule);
-            grid.addEventListener('load', schedule, true);
-            grid.addEventListener('error', schedule, true);
-            grid.addEventListener('toggle', schedule, true);
-            if (document.fonts) {
-              document.fonts.ready.then(schedule);
-              document.fonts.addEventListener?.('loadingdone', schedule);
-            }
-            schedule();
-          })();
-        </script>
       </section>
-
       <section class="section" id="patents"><h2 class="section-title">Patents</h2><div class="section-body publications"><ol class="bibliography">
         <li><div class="patent-entry">“Biometric recognition system and method based on a thermoelectric device unit matrix and gestures,” Patent Application Number of China: 202610984924.2.</div></li>
       </ol></div></section>
@@ -442,27 +250,82 @@
     </main>
 
     <footer class="site-footer"><p>&copy; 2026 Yuxuan Zeng. All rights reserved.</p></footer>
-  </div>
 
-  <script src="assets/js/scale.fix.js"></script>
+  <a href="#home" id="top" aria-label="Back to top" hidden>⌃</a>
+  <dialog aria-label="Search homepage">
+    <form method="dialog"><input type="search" placeholder="Search this page" aria-label="Search this page" autofocus><button aria-label="Close">×</button></form>
+    <div id="results"></div>
+  </dialog>
+  <template>
+    <!-- token-heatmap:start -->
+    <!-- token-heatmap:end -->
+  </template>
   <script>
-    (function () {
-      const themeToggle = document.getElementById('themeToggle');
-      const icon = themeToggle.querySelector('i');
-      function setTheme(isDark) {
-        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-        icon.classList.toggle('fa-sun', isDark);
-        icon.classList.toggle('fa-moon', !isDark);
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    const $ = selector => document.querySelector(selector);
+    const root = document.documentElement;
+    const menu = $('#menu');
+    const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
+    menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
+    document.addEventListener('click', e => { if (!menu.contains(e.target)) closeMenu(); });
+
+    function setDark(dark) {
+      root.classList.toggle('dark', dark);
+      $('#theme').setAttribute('aria-pressed', dark);
+    }
+    $('#theme').onclick = () => {
+      setDark(!root.classList.contains('dark'));
+      try { localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch {}
+    };
+    try { setDark(localStorage.getItem('theme') === 'dark'); } catch { setDark(false); }
+
+    const anchors = [...document.querySelectorAll('#sections a')];
+    function updateNav() {
+      const max = root.scrollHeight - innerHeight;
+      const active = scrollY >= max - 1 ? anchors.at(-1) :
+        anchors.filter(a => $(a.hash).getBoundingClientRect().top <= 90).pop() || anchors[0];
+      for (const a of anchors) {
+        if (a === active) a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
       }
-      const savedTheme = localStorage.getItem('theme');
-      setTheme(savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
-      themeToggle.addEventListener('click', function () { setTheme(document.documentElement.getAttribute('data-theme') !== 'dark'); });
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.06 });
-        document.querySelectorAll('.section').forEach(function (el) { observer.observe(el); });
-      } else { document.querySelectorAll('.section').forEach(function (el) { el.classList.add('visible'); }); }
-    })();
+      $('#progress').style.width = (100 * scrollY / Math.max(max,1)) + '%';
+      $('#top').hidden = scrollY < 400;
+    }
+    addEventListener('scroll', updateNav, {passive:true});
+    addEventListener('resize', updateNav);
+    addEventListener('load', updateNav);
+    updateNav();
+
+    const dialog = $('dialog');
+    const input = $('input');
+    const results = $('#results');
+    const entries = document.querySelectorAll('h1,h2,.experience-item,#publications li,.award-item,.service-list>div,.patent-entry');
+    function search() {
+      results.replaceChildren();
+      const query = input.value.toLowerCase().trim();
+      entries.forEach((item,i) => {
+        const heading = item.matches('h1,h2');
+        const target = heading ? item.closest('section') : item;
+        if (!target.id) target.id = 'entry-' + i;
+        if (!query && !heading) return;
+        if (!item.innerText.toLowerCase().includes(query)) return;
+        const a = document.createElement('a');
+        a.href = '#' + target.id;
+        a.textContent = (item.querySelector('h3,strong,p') || item).innerText;
+        a.onclick = () => dialog.close();
+        results.append(a);
+      });
+      if (!results.childElementCount) results.textContent = 'No results';
+    }
+    search();
+    input.oninput = search;
+    $('#find').onclick = () => { input.value = ''; search(); dialog.showModal(); };
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMenu();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        $('#find').click();
+      }
+    });
   </script>
 </body>
 </html>
