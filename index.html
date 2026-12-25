@@ -12,16 +12,13 @@
   <meta property="og:description" content="AI for condensed-matter physics · Statistical physics of AI · Computational physics & chemistry · AI for medicine">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/img/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&amp;display=swap">
   <style>
     :root { --bg:white; --ink:#111; --accent:#b509ac; --muted:#616161; --line:#e6e6e6; scroll-padding-top:76px }
     :root.dark { color-scheme:dark; --bg:#1c1c1d; --ink:#eee; --accent:#ff82ed; --muted:#bbb; --line:#444 }
     * { box-sizing:border-box }
-    body { margin:0; background:var(--bg); color:var(--ink); font:300 16px/1.5 Roboto,Arial,sans-serif }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 monospace }
     .wrap { max-width:930px; padding-inline:20px; margin:auto }
     a { color:var(--accent); text-decoration:none }
     a:hover { text-decoration:underline }
@@ -44,16 +41,16 @@
     #about { scroll-margin-top:28px }
     #about p { margin-bottom:16px }
     .intro { display:grid; grid-template-columns:1fr 30%; gap:24px }
-    aside { grid-area:1/2; font:15px/1.5 monospace; overflow-wrap:anywhere }
+    aside { grid-area:1/2; font-size:15px; overflow-wrap:anywhere }
     aside img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:4px; box-shadow:0 2px 9px #0003; margin-bottom:12px }
-    aside a,h3 a { color:inherit }
+    aside > a,h3 a { color:inherit }
     .social-icons,.links,.section-heading-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center }
     .social-icons a,#top { width:38px; height:38px; display:grid; place-items:center; border-radius:50%; color:var(--ink); border:1px solid var(--line); font-size:19px }
     .social-icons a:hover,#top:hover { color:white; background:var(--accent); text-decoration:none }
     .experience-item,.award-item,.service-list>div,#publications li { display:grid; grid-template-columns:14% 1fr; gap:3.4%; margin-bottom:20px }
     .institution-logo { width:64px; height:64px; object-fit:contain; margin:auto; background:white; border-radius:50% }
     .experience-content { position:relative }
-    .exp-title { padding-right:148px }
+    .exp-title { padding-right:164px }
     .exp-period { position:absolute; top:0; right:0 }
     .exp-period,.section-note,.section-more,small { color:var(--muted); font-size:14px }
     .section-heading-row { justify-content:space-between }
@@ -61,7 +58,7 @@
     .section-note { margin:6px 0 24px }
     ol { padding:0; list-style:none }
     #publications li { margin-bottom:24px }
-    .badge { margin-top:4px; text-align:center; align-self:start; color:white; background:#6850b8; font:bold 12px/18px Roboto,Arial,sans-serif; border-radius:4px }
+    .badge { margin-top:4px; text-align:center; align-self:start; color:white; background:#6850b8; font:bold 11px/18px monospace; border-radius:4px }
     .physics { background:#236699 }
     .medicine { background:#bb3827 }
     .materials { background:#21766b }
@@ -76,17 +73,13 @@
     footer { position:fixed; bottom:0; width:100%; padding:8px; background:#1c1c1d; color:white; font-size:12px; text-align:center }
     #top { position:fixed; bottom:43px; right:16px; background:var(--ink); color:var(--bg); padding-top:6px }
     #top[hidden] { display:none }
-    dialog { width:min(90%,560px); background:var(--bg); color:inherit; border:none; border-radius:5px }
-    dialog::backdrop { background:#0006 }
-    form { display:flex }
-    input { flex:1; min-width:0; font:inherit; padding:8px }
-    #results { max-height:55vh; overflow:auto }
-    #results a { display:block; padding:8px }
+    @media(min-width:761px) and (max-width:900px) {
+      .badge { font-size:10px }
+    }
     @media(max-width:760px) {
       #menu { display:block; margin-right:auto; font-size:22px }
       #sections { display:none; position:absolute; top:55px; left:0; right:0; background:var(--bg); border-bottom:1px solid var(--line); padding:8px 14px }
       #menu[aria-expanded=true]+#sections,#sections a { display:block }
-      #find span { display:none }
       main { padding-top:28px }
       .exp-period { position:static }
       .exp-title { padding:0 }
@@ -111,7 +104,6 @@
     <div class="wrap">
       <button id="menu" aria-label="Menu" aria-controls="sections" aria-expanded="false">☰</button>
       <div id="sections"><a href="#about">about</a><a href="#education">education</a><a href="#publications">publications</a><a href="#patents">patents</a><a href="#awards">awards</a><a href="#service">service</a></div>
-      <button id="find" aria-label="Search homepage"><span>ctrl k</span> <i class="fa-solid fa-magnifying-glass"></i></button>
       <button id="theme" aria-label="Dark mode">◐</button>
     </div>
     <div id="progress"></div>
@@ -119,11 +111,12 @@
   <main class="wrap">
     <section id="about">
       <h1><b>Yuxuan</b> Zeng</h1>
-      <p>PhD Student · <a href="https://ai4s.work/">AI4MS Lab</a>, <a href="https://www.ustc.edu.cn/">University of Science and Technology of China</a></p>
+      <p>PhD Student</p>
       <div class="intro">
         <aside>
           <img src="assets/img/avatar.jpg" alt="Illustrated portrait of Yuxuan Zeng">
           <a href="mailto:flotsg@mail.ustc.edu.cn">flotsg@mail.ustc.edu.cn</a>
+          <div><a href="https://ai4s.work/">AI4MS Lab</a>, <a href="https://www.ustc.edu.cn/">University of Science and Technology of China</a></div>
         </aside>
         <div>
           <p>My research focuses on band theory and methods for calculating the electronic structure of condensed matter. My current work explores how advanced deep learning techniques can accelerate or even replace conventional self-consistent field calculations in density functional theory.</p>
@@ -252,10 +245,6 @@
     <footer class="site-footer"><p>&copy; 2026 Yuxuan Zeng. All rights reserved.</p></footer>
 
   <a href="#home" id="top" aria-label="Back to top" hidden>⌃</a>
-  <dialog aria-label="Search homepage">
-    <form method="dialog"><input type="search" placeholder="Search this page" aria-label="Search this page" autofocus><button aria-label="Close">×</button></form>
-    <div id="results"></div>
-  </dialog>
   <template>
     <!-- token-heatmap:start -->
     <!-- token-heatmap:end -->
@@ -295,36 +284,8 @@
     addEventListener('load', updateNav);
     updateNav();
 
-    const dialog = $('dialog');
-    const input = $('input');
-    const results = $('#results');
-    const entries = document.querySelectorAll('h1,h2,.experience-item,#publications li,.award-item,.service-list>div,.patent-entry');
-    function search() {
-      results.replaceChildren();
-      const query = input.value.toLowerCase().trim();
-      entries.forEach((item,i) => {
-        const heading = item.matches('h1,h2');
-        const target = heading ? item.closest('section') : item;
-        if (!target.id) target.id = 'entry-' + i;
-        if (!query && !heading) return;
-        if (!item.innerText.toLowerCase().includes(query)) return;
-        const a = document.createElement('a');
-        a.href = '#' + target.id;
-        a.textContent = (item.querySelector('h3,strong,p') || item).innerText;
-        a.onclick = () => dialog.close();
-        results.append(a);
-      });
-      if (!results.childElementCount) results.textContent = 'No results';
-    }
-    search();
-    input.oninput = search;
-    $('#find').onclick = () => { input.value = ''; search(); dialog.showModal(); };
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') closeMenu();
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        $('#find').click();
-      }
     });
   </script>
 </body>
